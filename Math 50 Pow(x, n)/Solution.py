@@ -69,7 +69,6 @@ Initially:
 Final answer:       1024.0
 
 ######################################################################################################################################################################
-
 5. Why do we check n % 2 == 1?
 
 This is the most important part of the algorithm.
@@ -145,7 +144,6 @@ Remember these three operations:
 
 
 Instead of processing every multiplication individually, we reduce the exponent by half in every iteration.
-
 This technique is useful beyond this LeetCode problem, especially in modular exponentiation, cryptography, and competitive programming.
 """
 
