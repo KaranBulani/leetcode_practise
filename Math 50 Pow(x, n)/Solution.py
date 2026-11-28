@@ -138,10 +138,8 @@ Remember these three operations:
 
     if n % 2 == 1:
         result *= x
-
     x *= x
     n //= 2
-
 
 Instead of processing every multiplication individually, we reduce the exponent by half in every iteration.
 This technique is useful beyond this LeetCode problem, especially in modular exponentiation, cryptography, and competitive programming.
