@@ -491,6 +491,7 @@ Whenever you see recursion:
 3. Replace return → assignment
 4. Replace call stack → loop order
 
+`Note: After top-down when it goes back up, that part is the bottom-up section which we are saying`
 
 ---
 ## Converting Recursion to Top-Down DP (Memoization)
