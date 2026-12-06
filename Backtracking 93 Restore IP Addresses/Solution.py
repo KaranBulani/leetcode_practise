@@ -1,7 +1,8 @@
 '''
 Time complexity:  O(3⁴ × L)
 
-1. conceptually we are building a recursion tree with branching factor ≤ 3 `we call recursion from start to start + 3` and depth ≤ 4 `because curr cannot go more than 4`
+1. conceptually we are building a recursion tree with branching factor ≤ 3 `we call recursion from start to start + 3` (testing slices of length 1, 2, and 3)
+ and depth ≤ 4 `because curr cannot go more than 4` ( Multiplying 3 choices per level across 4 levels gives an upper bound of: 3 × 3 × 3 × 3 = 3^4 = 81 )
 2. At each level, you can make up to 3 choices (segment lengths 1–3). | __ . __ . __ . __ |
    You stop when you’ve taken 4 segments or reached the end of the string.
 

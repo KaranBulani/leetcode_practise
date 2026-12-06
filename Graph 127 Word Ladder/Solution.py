@@ -18,6 +18,7 @@ For each word visited:
 	26 character choices
 
 Work per word: O(26 × L)
+    work per word is O(26 × L) rather than 26^L because you are changing one character at a time at each index—not generating every possible L-letter string from scratch.
 
 If N words are visited: O(N × 26 × L) = O(NL)
 

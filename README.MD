@@ -846,7 +846,7 @@ Generating Graphs -
 
 ---
 1. Exploring all possible combinations or paths that can be formed from a given set or structure, and you accumulate a sum along the way. 
-   1. The recursion (or backtracking) builds the sum incrementally, **exploring both inclusion and exclusion possibilities**. 
+   1. The recursion (or backtracking) builds the sum incrementally, **exploring both inclusion and exclusion possibilities** and backtracking for each possibilities. 
    2. Each “sum” corresponds to one complete path of decisions (include/exclude, go left/right, etc.). 
    3. You don’t revisit nodes or edges — it’s choice-based, not connection-based.
 2. Types of Sums:
@@ -863,8 +863,8 @@ Generating Graphs -
      _Example:_
      1. Given an integer array nums of unique elements, return all possible subsets. [LC 78](https://github.com/KaranBulani/leetcode_practise/blob/python/Backtracking%2078%20Subsets/Solution.py)
      2. Given an integer array nums that may contain duplicates, return all possible subsets. [LC 90](https://github.com/KaranBulani/leetcode_practise/blob/python/Backtracking%2090%20Subsets%20II/Solution.py) 
-        * **In the DFS-style implementation (first solution):** We skip **all consecutive duplicates of the current element** when exploring the *exclude* branch. This ensures that once we decide **not** to include a value, we also skip every identical value that follows at deeper recursion levels.
-        * **In the BFS/for-loop-style backtracking (second solution):** We skip duplicates **only at the same recursion level** using the condition `i > start and nums[i] == nums[i - 1]`.  This prevents choosing the same number twice *within a single loop iteration level*, but still allows duplicates to be chosen in deeper levels when valid. Note: In DFS implementation **we skip all dups of current element** while excluding. In BFS **we skip dups at same level** while starting a new tree branch. Additional `i > start` filter while skipping dups in `for loop` solution implementation.
+        * **In the DFS-style implementation (first solution):** We skip **all consecutive duplicates of the current element** when exploring the *exclude* branch. This ensures that once we decide **not** to include a value, we also skip every identical value that follows at deeper recursion levels. Note: the inclusion has already happened, so when exclusion part is explored we skip all occurrence of it.
+        * **In the BFS/for-loop-style backtracking (second solution):** We skip duplicates **only at the same recursion level** using the condition `i > start and nums[i] == nums[i - 1]`.  This prevents choosing the same number twice *within a single loop iteration level*, but still allows duplicates to be chosen in deeper levels when valid. Note: In DFS implementation **we skip all dups of current element WHILE EXCLUDING** . In BFS **we skip dups at same level** while starting a new tree branch. Additional `i > start` filter while skipping dups in `for loop` solution implementation.
      3. Given a string s, you can transform every letter individually to be lowercase or uppercase to create another string. [LC 784](https://github.com/KaranBulani/leetcode_practise/blob/python/Backtracking%20784%20Letter%20Case%20Permutation/Solution.py). Above we either pick a number or skip a number, Here we either uppercase or lowercase a character.
    
    2. Combination (`DFS - Recursive` & `BFS - Iterative + Recursive`): Go through each nums (`For Loop`) and choose. 

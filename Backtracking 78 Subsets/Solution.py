@@ -9,7 +9,7 @@
                        /        \                  /       \
    i=2            [1,2]         [1]              [2]       	[]
                  /   \         /   \          /   \         /    \
-   i=3     [1,2,3]  [1,2]   [1,3]   [1]    [2,3]   [2]    [3]		[]
+   i=3     [1,2,3]  [1,2]   [1,3]   [1]    [2,3]   [2]    [3]		[]              result gets inserted at this level
 
 class Solution:
     def subsets(self, nums: list[int]) -> list[list[int]]:
@@ -60,18 +60,19 @@ pop()    ├──i=2── [2,3] <── backtrack(2,[2,3]) ──> For loop ca
 └──i=2── [3] <── backtrack(3,[3]) ──> For loop call 3rd
          └── (Returns)
 
-                                                   []
+All "" are insertions
+                                                   "[]"
                         ┌───────────────────────┬───┴────────────┬───────────────┐
                         │                       │                │               │
 for in range           0,3                     1,3              2,3             3,3                 Here start was 0 for all
-                       [1]                     [2]              [3]            (done)
+                      "[1]"                   "[2]"            "[3]"            (done)
                    ┌────┴────┐──────┐         ┌──┴───┐            │
                    │         │      │         │      │            │
 for in range      1,3       2,3    3,3       2,3    3,3          3,3                                Here start was 1,2,3
-                 [1,2]     [1,3]  (end)     [2,3]  (end)        (end)
+                "[1,2]"   "[1,3]"  (end)   "[2,3]"  (end)        (end)
                    │         │               │
 for in range      2,3       3,3             3,3                                                     Here start was 2,3
-                [1,2,3]    (end)           (end)
+               "[1,2,3]"    (end)           (end)
                    │
                   3,3                                                                               Here start was 3
                  (end)
