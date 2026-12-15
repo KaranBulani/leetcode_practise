@@ -953,43 +953,56 @@ Generating Graphs -
 
 1. DP Notes. [DP.md](DP.md)
 
-### Examples
-### _Top Down Memoization + Bottom Up Tabulation_
-1. Fibonacci Type Sum [LC 70](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2070%20Climbing%20Stairs/Solution.py), [LC 91 Decode Ways](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2091%20Decode%20Ways/Solution.py), [LC 62 Unique Paths](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2062%20Unique%20Paths/Solution.py) [LC 63 Unique Paths II](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2063%20Unique%20Paths%20II/Solution.py).
-2. All approaches 
-   1. House Robber I [LC 198](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20198%20House%20Robber/Solution.py), House Robber II [LC 213](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20213%20House%20Robber%20II/Solution.py).
-      1. Another Variant of House Robber. Delete and Earn [LC 740](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20740%20Delete%20and%20Earn/Solution.py).
-   2. Min Cost Climbing Stairs [LC 746](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20746%20Min%20Cost%20Climbing%20Stairs/Solution.py).
-      1. Another Min, Minimum Cost For Tickets [LC 983](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20983%20Minimum%20Cost%20For%20Tickets/Solution.py).
-      2. Another Min, minimum path sum from top to bottom. [LC 120](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20120%20Triangle/Solution.py).
-   3. Coin Change [LC 322](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20322%20Coin%20Change/Solution.py). Similar Problem, Perfect Squares [LC 279](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20279%20Perfect%20Squares/Solution.py), 
-      1. Similar like above, But here rather than taking min(of dp states) we take sum(of dp states) Combination Sum IV [LC 377](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20377%20Combination%20Sum%20IV/Solution.py)
-   4. Maximum Product Subarray [LC 152](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20152%20Maximum%20Product%20Subarray/Solution.py).
-   5. Trie/Set + DP, Word Break. [LC 139](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20139%20Word%20Break/Solution.py).
-   6. Partition Equal Subset Sum [LC 416](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20416%20Partition%20Equal%20Subset%20Sum/Solution.py).
-3. DP where we consider State.
-   1. Stock buying + selling with states, State-machine DP. est Time to Buy and Sell Stock with Cooldown [LC 309](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20309%20Best%20Time%20to%20Buy%20and%20Sell%20Stock%20with%20Cooldown/Solution.py).
-   2. Take Skip states, Maximum Profit in Job Scheduling [LC 1235](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%201235%20Maximum%20Profit%20in%20Job%20Scheduling/Solution.py).
-   3. Hold / Not Hold stocks [LC 714](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20714%20Best%20Time%20to%20Buy%20and%20Sell%20Stock%20with%20Transaction%20Fee/Solution.py). 
-4. Longest Increasing sequence type sums (Bottom Up):
-   1. DP - Number of Longest Increasing Subsequence. [LC 673](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20673%20Number%20of%20Longest%20Increasing%20Subsequence/Solution.py).
-   2. Binary Search or DP - Longest Increasing Subsequence [LC 300](https://github.com/KaranBulani/leetcode_practise/blob/python/BinarySearch%20300%20Longest%20Increasing%20Subsequence/Solution.py).
-5. Top Down:
-   1. Longest Increasing Path in a Matrix [LC 329](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20329%20Longest%20Increasing%20Path%20in%20a%20Matrix/Solution.py)
+### Minimization
+
+1. [Min Cost Climbing Stairs (LC 746)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20746%20Min%20Cost%20Climbing%20Stairs/Solution.py)
+   - Variant: [Minimum Cost For Tickets (LC 983)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20983%20Minimum%20Cost%20For%20Tickets/Solution.py).
+2. [Coin Change (LC 322)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20322%20Coin%20Change/Solution.py), [Perfect Squares (LC 279)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20279%20Perfect%20Squares/Solution.py).
+
+### Counting
+
+1. [Decode Ways (LC 91)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2091%20Decode%20Ways/Solution.py).
+2. [Combination Sum IV (LC 377)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20377%20Combination%20Sum%20IV/Solution.py).
+3. [Number of Longest Increasing Subsequence (LC 673)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20673%20Number%20of%20Longest%20Increasing%20Subsequence/Solution.py).
+
+### Summation
+
+1. Fibonacci-type recurrence: [Climbing Stairs (LC 70)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2070%20Climbing%20Stairs/Solution.py) — each state is the sum of preceding states.
+
+### Maximization
+
+1. House Robber family: [House Robber I (LC 198)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20198%20House%20Robber/Solution.py), [House Robber II (LC 213)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20213%20House%20Robber%20II/Solution.py), [Delete and Earn (LC 740)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20740%20Delete%20and%20Earn/Solution.py).
+2. [Maximum Product Subarray (LC 152)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20152%20Maximum%20Product%20Subarray/Solution.py).
+3. State-machine / take-skip DP: [Best Time to Buy and Sell Stock with Cooldown (LC 309)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20309%20Best%20Time%20to%20Buy%20and%20Sell%20Stock%20with%20Cooldown/Solution.py), [Maximum Profit in Job Scheduling (LC 1235)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%201235%20Maximum%20Profit%20in%20Job%20Scheduling/Solution.py), [Best Time to Buy and Sell Stock with Transaction Fee (LC 714)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20714%20Best%20Time%20to%20Buy%20and%20Sell%20Stock%20with%20Transaction%20Fee/Solution.py).
+4. Longest-increasing-sequence type: [Longest Increasing Subsequence (LC 300)](https://github.com/KaranBulani/leetcode_practise/blob/python/BinarySearch%20300%20Longest%20Increasing%20Subsequence/Solution.py).
+
+### Feasibility / Boolean
+
+1. Trie/set + DP: [Word Break (LC 139)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20139%20Word%20Break/Solution.py).
 ---
 ## 2D DP
 
 ---
-### Examples
-1. Palindrome Type Sums (Tabular) - 
-   1. Where DP is represented with `BOOL` values. 
-      * Longest Palindromic Substring [LC 5](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%205%20Longest%20Palindromic%20Substring/Solution.py), Palindromic Substrings [LC 647](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20647%20Palindromic%20Substrings/Solution.py)
-   2. Where DP is represented with `int` values. 
-      * [LC 516](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20516%20Longest%20Palindromic%20Subsequence/Solution.py)
-2. Tabular
-   1. Minimum Path Sum [LC 64](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2064%20Minimum%20Path%20Sum/Solution.py).
-   2. Longest Common Subsequence [LC 1143](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%201143%20Longest%20Common%20Subsequence/Solution.py).
-3. Mixed:
-   1. Top Down is 2D, Bottom Up is 1D [LC 494](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20494%20Target%20Sum/Solution.py)
-4. DP where we consider state and then go `Top Down, Bottom Up`.
-   1. columns covered states, [LC 790](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20790%20Domino%20and%20Tromino%20Tiling/Solution.py).
+
+### Minimization
+
+1. [Minimum Path Sum (LC 64)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2064%20Minimum%20Path%20Sum/Solution.py).
+2. [Triangle (LC 120)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20120%20Triangle/Solution.py) — its row-and-column state can be space-optimized to one row.
+
+### Counting
+
+1. [Palindromic Substrings (LC 647)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20647%20Palindromic%20Substrings/Solution.py) — tabular DP with boolean palindrome states, then count valid states.
+2. [Unique Paths (LC 62)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2062%20Unique%20Paths/Solution.py), [Unique Paths II (LC 63)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2063%20Unique%20Paths%20II/Solution.py) — grid states; both can be space-optimized to one row.
+3. [Target Sum (LC 494)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20494%20Target%20Sum/Solution.py) — top-down 2D; bottom-up 1D.
+4. [Domino and Tromino Tiling (LC 790)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20790%20Domino%20and%20Tromino%20Tiling/Solution.py) — state DP based on covered columns.
+
+### Maximization
+
+1. [Longest Palindromic Substring (LC 5)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%205%20Longest%20Palindromic%20Substring/Solution.py) — tabular DP with boolean states.
+2. [Longest Palindromic Subsequence (LC 516)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20516%20Longest%20Palindromic%20Subsequence/Solution.py) — tabular DP with integer states.
+3. [Longest Common Subsequence (LC 1143)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%201143%20Longest%20Common%20Subsequence/Solution.py).
+4. [Longest Increasing Path in a Matrix (LC 329)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20329%20Longest%20Increasing%20Path%20in%20a%20Matrix/Solution.py) — state is the current grid cell.
+
+### Feasibility / Boolean
+
+1. [Partition Equal Subset Sum (LC 416)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20416%20Partition%20Equal%20Subset%20Sum/Solution.py) — full state is `(index, target sum)`; it can be space-optimized to 1D.
