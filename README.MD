@@ -1006,3 +1006,4 @@ Generating Graphs -
 ### Feasibility / Boolean
 
 1. [Partition Equal Subset Sum (LC 416)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20416%20Partition%20Equal%20Subset%20Sum/Solution.py) — full state is `(index, target sum)`; it can be space-optimized to 1D.
+2. [Interleaving String (LC 97)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2097%20Interleaving%20String/Solution.py) — state is `(i, j)`: whether prefixes/suffixes of `s1` and `s2` can form the corresponding part of `s3`; it can be space-optimized to 1D.
