@@ -25,6 +25,52 @@ class Solution:
         return max(dp)
 
 ####################################################################################################
+Top Down
+
+class Solution:
+    def lengthOfLIS(self, nums: list[int]) -> int:
+
+        n = len(nums)
+        memo = {}
+        def dp(i):
+            if i in memo:
+                return memo[i]
+
+            result = 1
+            for j in range(i):
+                if nums[j] < nums[i]:
+                    result = max(result, dp(j) + 1)
+
+            memo[i] = result
+            return result
+
+        return max(dp(i) for i in range(n))
+
+####################################################################################################
+Understanding overlapping subproblems
+
+Consider:
+      nums = [1, 3, 2, 4]
+Let's examine the recursive calls.
+
+To calculate dp(3):
+      dp(3)
+      │
+      ├── dp(0) + 1
+      │
+      ├── dp(1) + 1
+      │     └── dp(0) + 1
+      │
+      └── dp(2) + 1
+            └── dp(0) + 1
+            # 2 doesn't call 1 because nums[1] is bigger than nums[2]
+
+Notice:
+* dp(0) is calculated multiple times.
+* Similarly, with larger arrays, the same dp(i) states can be reached through different recursive paths.
+* Memoization ensures each state is calculated only once.
+
+####################################################################################################
 ############################################ DP Approach ###########################################
 ####################################################################################################
 
