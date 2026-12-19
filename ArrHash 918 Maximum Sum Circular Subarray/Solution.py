@@ -23,6 +23,34 @@ So we must return the result from normal Kadane in that case.
 Time complexity:  O(n)				single pass
 Space complexity: O(1)				constant space
 ####################################################################################################
+
+                                        [5,     -3,     -2,     6,     -1,     4]
+current_max_subarray_sum                 5       2       0      6       5      9
+best_max_subarray_sum                    5       5       5      6       6      9
+current_min_subarray_sum                 5      -3      -5      1      -1      3
+best_min_subarray_sum                    5      -3      -5     -5      -5     -5
+array_sum                                5       2       0      6       5      9
+
+In this version, we don’t explicitly reset either running sum to 0.
+
+Instead, each step decides whether to:
+- start a new subarray at the current value, or
+- extend the previous subarray.
+      current_max = max(value, current_max + value)
+      current_min = min(value, current_min + value)
+
+For current_max:
+- A negative previous sum is discarded when it hurts the next value.
+- Example: current_max = -3, value = 5 → max(5, -3 + 5) = 5.
+- So it effectively restarts at 5, not at 0.
+
+For current_min:
+- A positive previous sum is discarded when it hurts making the sum smaller.
+- Example: current_min = 3, value = -5 → min(-5, 3 + -5) = -5.
+- So it effectively restarts at -5, not at 0.
+
+The sign of the current value alone doesn’t cause a reset. The comparison determines whether carrying the earlier partial sum is beneficial.
+
 '''
 class Solution:
     def maxSubarraySumCircular(self, nums: list[int]) -> int:
@@ -53,6 +81,7 @@ if __name__ == "__main__":
     solution = Solution()
 
     # Example cases
+    print(solution.maxSubarraySumCircular([5, -3, -2, 6, -1, 4]))  # Example 1
     print(solution.maxSubarraySumCircular([1, -2, 3, -2]))  # Example 1
     print(solution.maxSubarraySumCircular([5, -3, 5]))  # Example 2
     print(solution.maxSubarraySumCircular([-3, -2, -3]))  # Example 3
