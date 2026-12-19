@@ -26,28 +26,28 @@ Space complexity: O(1)				constant space
 '''
 class Solution:
     def maxSubarraySumCircular(self, nums: list[int]) -> int:
-        total_sum = 0
-        cur_max = cur_min = 0
-        max_sum = -float('inf')
-        min_sum = float('inf')
+        array_sum = 0
+        current_max_subarray_sum = current_min_subarray_sum = 0
+        best_max_subarray_sum = -float('inf')
+        best_min_subarray_sum = float('inf')
 
-        for num in nums:
+        for value in nums:
             # Case 1: Kadane’s for max subarray
-            cur_max = max(num, cur_max + num)
-            max_sum = max(max_sum, cur_max)
+            current_max_subarray_sum = max(value, current_max_subarray_sum + value)
+            best_max_subarray_sum = max(best_max_subarray_sum, current_max_subarray_sum)
 
             # Case 2: Kadane’s for min subarray
-            cur_min = min(num, cur_min + num)
-            min_sum = min(min_sum, cur_min)
+            current_min_subarray_sum = min(value, current_min_subarray_sum + value)
+            best_min_subarray_sum = min(best_min_subarray_sum, current_min_subarray_sum)
 
-            total_sum += num
+            array_sum += value
 
         # If all numbers are negative, return the maximum single element
-        if max_sum < 0:
-            return max_sum
+        if best_max_subarray_sum < 0:
+            return best_max_subarray_sum
 
         # Otherwise, consider both cases
-        return max(max_sum, total_sum - min_sum)
+        return max(best_max_subarray_sum, array_sum - best_min_subarray_sum)
 
 if __name__ == "__main__":
     solution = Solution()

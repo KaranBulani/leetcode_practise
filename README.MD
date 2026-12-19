@@ -7,7 +7,7 @@
    * GCD & LCM Notes. [gcd_lcm.md](gcd_lcm.md)
 2. **Lowest Common Multiple**:
    * `LCM(a,b) * GCD(a,b) = a * b`
-3. **Kadane's Algorithm**: find the maximum sum of a contiguous subarray in an array of integers (which can contain both positive and negative numbers).
+3. **Kadane's Algorithm**: find the maximum **sum** (product)  of a contiguous subarray in an array of integers (which can contain both positive and negative numbers).
    * [LC 53](https://github.com/KaranBulani/leetcode_practise/blob/python/DivideAndConquer%2053%20Maximum%20Subarray/Solution.py) Normal Kadane's.
    * [LC 918](https://github.com/KaranBulani/leetcode_practise/blob/python/ArrHash%20918%20Maximum%20Sum%20Circular%20Subarray/Solution.py) Circular Kadane's Algorithm.
 
@@ -963,7 +963,7 @@ Generating Graphs -
 
 1. [Decode Ways (LC 91)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2091%20Decode%20Ways/Solution.py).
 2. [Combination Sum IV (LC 377)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20377%20Combination%20Sum%20IV/Solution.py).
-3. [Number of Longest Increasing Subsequence (LC 673)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20673%20Number%20of%20Longest%20Increasing%20Subsequence/Solution.py).
+3. Very similar to LC 300 - [Number of Longest Increasing Subsequence (LC 673)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20673%20Number%20of%20Longest%20Increasing%20Subsequence/Solution.py).
 
 ### Summation
 
