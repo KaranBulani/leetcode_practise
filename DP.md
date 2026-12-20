@@ -1,33 +1,28 @@
 ## How to know DP is applicable here:
 
----
-🧠 Why DP doesn’t come to mind (your exact issue)
+🧠 Why DP can be hard to spot
 
 What you described:
 
 > “I start trying combinations / alternatives and get stuck in brute force”
 
-That’s actually **perfect** — because DP is literally:
+Trying choices is a good place to start. Dynamic programming (DP) describes a problem using **states** and **transitions**. A state is a short summary of progress so far. A transition is one step from one state to another. You can often find a DP solution by improving a recursive search. You can also build it directly with loops.
 
-👉 *Optimizing brute force recursion*
-
-So the issue is NOT that you don’t know DP. The issue is:
-
-👉 You’re not recognizing that your brute force is **recomputing the same thing**
+Memoization saves answers to states so recursion can reuse them. Tabulation fills in answers in the order they are needed. State compression stores the information in a state more compactly. You can use it with either method.
 
 ---
 🔍 The mental trigger for DP
 
-Whenever you see a problem, ask this:
+When you see a problem, ask:
 
-❓ “If I try all possibilities, will I recompute the same subproblem again?”
+❓ “Can I describe partial progress with a state, and derive its answer from smaller or earlier states?”
 
-If YES → 🚨 **DP problem**
+If yes, DP may fit. If recursion reaches the same state more than once, memoization can save work. You can also fill a set of states with a loop.
 
 ---
 🧩 Step-by-step recognition framework
 
-Use this every time:
+Use these questions:
 
 ---
 1. Can I define the problem in terms of choices?
@@ -37,7 +32,7 @@ Example (House Robber):
   * rob → go to `i+2`
   * skip → go to `i+1`
 
-👉 If problem = *sequence of choices* → strong DP candidate
+👉 A sequence of choices is a good sign that DP may fit.
 
 ---
 2. Does the problem ask for optimization?
@@ -45,7 +40,7 @@ Example (House Robber):
 Look for keywords:
 * max / min / count / ways
 
-👉 Optimization + choices = **DP almost always**
+👉 If you need the best, least, or number of ways, and have choices, DP may fit. A state should keep the past information needed to make future choices.
 
 ---
 3. Can I write a recursive relation?
@@ -62,7 +57,7 @@ f(i) = max(
     f(i+1)
 )
 ```
-👉 BOOM — this is DP
+👉 This is a DP recurrence. With memoization, repeated calls to `f(i)` reuse the saved answer. Or, you can fill the answers in order with a loop.
 
 ---
 4. Will recursion repeat work?
@@ -79,37 +74,52 @@ f(0)
       ├── f(3)  <-- repeated!
       └── f(2)  <-- repeated!
 ```
-👉 Same states → repeated work → DP
+👉 The repeated states show where memoization saves work. This is common in DP, but it is not required for every DP solution.
 
 ---
-🚨 Why you’re defaulting to brute force
+5. Can the state be represented more compactly?
+
+Keep only the information needed to make future choices. If the state includes a set of items, a bitmask can store that set in one integer. For `n` items, bit `i` is `1` if item `i` is included. There are `2^n` possible masks.
+
+For example, a traveling salesperson DP can use:
+
+```text
+dp[mask][last] = minimum cost to visit the items in mask and finish at last
+```
+
+`mask` stores which items have been visited. `last` stores the final item, which is needed for the next step. This is still DP: define the states, how they lead to other states, and the answer for each state. The bitmask is just a compact way to store part of a state.
+
+“Compression” can also mean using less memory for the answers. If each row only uses the row before it, keep two rows instead of the whole table. If each value uses only the previous two values, keep two variables. A bitmask makes the state smaller; these methods make the answer storage smaller.
+
+---
+🚨 Moving beyond brute force
 
 You’re doing this:
 > “Try combinations”
 
-That means you’re thinking:
+This means you may be thinking in terms of:
 
 👉 *subsets / permutations mindset*
 
-Instead, switch to:
+Try switching to:
 
 👉 *state transition mindset*
 
 ---
-🔄 Shift your thinking (this is the key)
+🔄 A different way to think about it
 
-❌ Wrong mindset (what you're doing)
+❌ Brute force view
 
 “Let me try all combinations of houses”
 
-✅ Correct DP mindset
+✅ DP view
 
 “At each index, what’s the best I can do?”
 
 ---
-🧠 Golden DP template (burn this in your brain)
+🧠 A simple DP template
 
-Whenever stuck, force this:
+When you get stuck, try this:
 ```
 1. Define state:
    f(i) = answer starting from i
@@ -120,77 +130,61 @@ Whenever stuck, force this:
 3. Write recurrence:
    f(i) = best of choices
 
-4. Add memoization
+4. Choose how to compute states: memoize on demand or tabulate in dependency order
+5. If useful, encode the state compactly (for example, with a bitmask)
 ```
 
 ---
-🧪 Quick test: DP or NOT?
+🧪 Quick DP check
 
-Ask these 5 questions:
+Ask these questions:
 
 | Question                            | If YES         |
 | ----------------------------------- | -------------- |
 | Is it optimization (max/min/count)? | → DP likely    |
 | Do I have choices at each step?     | → DP likely    |
 | Can I define a state like f(i)?     | → DP likely    |
-| Will recursion repeat states?       | → DP confirmed |
+| Does recursion reach the same state again? | → Memoization can save work |
 | Is greedy failing?                  | → DP likely    |
 
 ---
-⚡ Compare with NON-DP problems
+⚡ Compare with other methods
 
-❌ Binary Search
-* No overlapping subproblems
-* No repeated work
-
-❌ Two Pointers
-* Linear progression
-* No branching choices
-
-❌ Sliding Window
-* Expanding/shrinking window
-* No recursion
-
-👉 These don’t have **branching + overlap**
+Binary search, two pointers, and sliding windows usually have simpler, specialized solutions and do not need a DP table. But a problem does not stop being DP just because the solution has no recursion. Many DP solutions use loops.
 
 ---
-🧠 The real trick (most important)
+🧠 A useful way to start
 
-Next time you solve:
+Start by identifying the state and how it changes. Recursion can help you find this, but it is not the only way.
 
-👉 **DON’T jump to DP immediately**
+1. Describe what information determines the remaining problem.
+2. Write the choices/transitions and base cases.
+3. Check whether states repeat. If they do, memoization may help. You can also build a table directly.
 
-Instead:
-1. Write brute force recursion
-2. Draw recursion tree (small input)
-3. Spot repetition
-
-👉 That’s when DP should “click”
+Repeated states are one clue for DP. A clear set of states and transitions is another.
 
 ---
-🔥 Practice trick (this will fix your issue fast)
+🔥 Practice idea
 
-For next 10 problems:
-* ALWAYS start with recursion
-* Even if you know DP
+For your next 10 problems:
+* Write down the state and transitions first.
+* Use recursion if it helps explain the choices. Then check whether states repeat.
 
 Then ask:
-> “Which calls are repeating?”
+> “What is the state, and what information does it need to retain?”
 
-👉 That moment = DP intuition
-
----
-🎯 Final takeaway
-
-You don’t “recognize DP” at the start.
-
-👉 You **discover DP after writing recursion**
+This helps you understand what the DP state needs to store.
 
 ---
-## How to convert top down approach to bottom up tabulation
+🎯 Takeaway
+
+Look for a useful state and a rule for computing its answer from other states. Use memoization when states repeat. Use compact encodings, such as bitmasks, when they make states easier to store.
 
 ---
-🧠 1. Identify the DP state
+## How to turn top-down DP into bottom-up DP
+
+---
+🧠 1. Identify the state
 
 In top-down (memoization), you usually have:
 ```python
@@ -203,10 +197,12 @@ def dfs(i, ...):
     memo[i] = recurrence
     return memo[i]
 ```
-👉 Your **DP state = function parameters**
+👉 The function parameters usually tell you the **state**.
+
+The state is the information needed to find the answer from this point onward. Some parameters may be unnecessary if they can be worked out from other parameters.
 
 ---
-🧮 2. Write the recurrence clearly
+🧮 2. Write the recurrence
 
 Example:
 
@@ -214,12 +210,12 @@ Example:
 dp[i] = max(dp[i-1], nums[i] + dp[i-2])
 ```
 
-👉 This is the *most important step*
+👉 This is the key step.
 
-If you can’t write recurrence → you can’t tabulate
+If you cannot write the recurrence, you are not ready to build the table.
 
 ---
-📦 3. Decide table structure
+📦 3. Choose the table shape
 
 From parameters:
 
@@ -227,11 +223,21 @@ From parameters:
 | -------------- | --------------- |
 | `i`            | `dp[i]`         |
 | `i, j`         | `dp[i][j]`      |
+| `mask, last`   | `dp[mask][last]` |
+
+The table does not need a separate dimension for every parameter. If a parameter is a set of chosen or visited items, a bitmask can store it compactly. For `n` items, bit `i` tells whether item `i` is included. There are `2^n` possible masks.
+
+When choosing what to store, ask:
+
+1. **How should I represent a state?** A bitmask may compactly encode a set or subset.
+2. **How many state answers must I retain?** If only the previous row is needed, use two rows; if only the previous two values are needed, use two variables.
+
+The first question is about storing the state. The second is about storing the answers. You can do both in one DP.
 
 ---
-🚦 4. Handle base cases FIRST
+🚦 4. Set the base cases
 
-Whatever base case in recursion → initialize in table
+Copy the recursive base cases into the table.
 
 Example:
 
@@ -245,7 +251,7 @@ becomes:
 dp[0] = nums[0]
 ```
 
-#### Various pattern of base cases:
+#### Common base case patterns
 
 _Pattern 1: Counting Ways Problems_
 
@@ -254,7 +260,7 @@ In problems like:
 * Coin Change II
 * Target Sum
 
-`dp[i]` usually means:
+Here, `dp[i]` usually means:
 > “number of ways to form amount i”
 
 Then:
@@ -262,12 +268,9 @@ Then:
 dp[0] = 1
 ```
 
-because:
-> there is ONE way to make amount 0
-> 
-> → choose nothing
+because there is one way to make amount `0`: choose nothing.
 
-This act as contribution of one COMPLETE valid path
+This lets the other amounts build from `0`.
 
 Example:
 
@@ -276,10 +279,9 @@ If:
 dp[2] += dp[0]
 ```
 
-that means:
-> “Using this coin directly forms amount 2.”
+that means the coin with value `2` makes amount `2` from amount `0`.
 
-If `dp[0]` were `0`, nothing would ever start.
+If `dp[0]` were `0`, no combinations could start from amount `0`.
 
 _Pattern 2: Optimization Problems (min/max)_
 
@@ -288,7 +290,7 @@ In problems like:
 * Perfect Squares
 * Min Cost Climbing Stairs
 
-`dp[i]` means something like:
+Here, `dp[i]` can mean:
 > minimum operations/cost/items needed to reach i
 
 Then `dp[0]` is often:
@@ -296,8 +298,7 @@ Then `dp[0]` is often:
 dp[0] = 0
 ```
 
-because:
-> it takes 0 coins to make amount 0
+because it takes zero coins to make amount `0`.
 
 Example:
 
@@ -317,7 +318,7 @@ then:
 dp[coin] = dp[0] + 1 = 1
 ```
 
-which is correct.
+which is correct: one coin makes that amount.
 
 _Pattern 3: Boolean Reachability Problems_
 
@@ -327,9 +328,9 @@ In problems like:
 * Partition Equal Subset Sum
 * Can Sum
 
-`dp[i]` means:
+Here, `dp[i]` means:
 
-> “Is state i reachable?”
+> “Can I reach state i?”
 
 Then:
 
@@ -339,7 +340,7 @@ dp[0] = True
 
 because:
 
-> empty state is achievable trivially
+> the empty state is reachable by choosing nothing
 
 
 
@@ -355,12 +356,12 @@ Then plug in:
 What should dp[0] mean under that definition?
 ```
 
-That automatically gives the correct base case.
+This helps you choose the right base case.
 
 ---
-🔄 5. Decide iteration order
+🔄 5. Choose the loop order
 
-You must compute states **before they are needed**
+Compute each state before any state that depends on it.
 
 Ask:
 > "What does dp[i] depend on?"
@@ -368,7 +369,7 @@ Ask:
 Example:
 * depends on `i-1`, `i-2`
 
-  👉 Then iterate forward
+👉 Loop forward.
 
 ```python
 for i in range(2, n):
@@ -376,7 +377,7 @@ for i in range(2, n):
 ---
 🧱 6. Fill the table
 
-Convert recursion → loop
+Turn the recursive calls into loop updates.
 
 ---
 🔥 Example: House Robber 
@@ -407,7 +408,7 @@ Step 1: State
 ---
 Step 2: Meaning
 
-`dp[i] = max money from index i → end`
+`dp[i] = the most money we can get from index i to the end`
 
 ---
 Step 3: Base case
@@ -419,9 +420,9 @@ dp[n+1] = 0
 ---
 Step 4: Direction
 
-`dp[i]` Depends on `i+1`, `i+2`
+`dp[i]` depends on `dp[i+1]` and `dp[i+2]`.
 
-👉 go **backwards**
+👉 So, loop **backwards**.
 
 ---
 Step 5: Code
@@ -443,7 +444,7 @@ return dp[0]
 
 ✅ "What does dp[i] represent?"
 
-Once you define meaning clearly → tabulation becomes mechanical
+Once the meaning is clear, it is easier to build the table.
 
 ---
 🧩 Patterns You’ll See Often
@@ -454,7 +455,7 @@ Once you define meaning clearly → tabulation becomes mechanical
 dp[i] depends on dp[i-1]
 ```
 
-→ loop from `0 → n`
+→ loop from `0` to `n`
 
 ---
 2. Backward DP
@@ -463,7 +464,7 @@ dp[i] depends on dp[i-1]
 dp[i] depends on dp[i+1]
 ```
 
-→ loop from `n-1 → 0`
+→ loop from `n-1` to `0`
 
 ---
 3. 2D DP
@@ -472,44 +473,58 @@ dp[i] depends on dp[i+1]
 dp[i][j] depends on dp[i-1][j], dp[i][j-1]
 ```
 
-→ nested loops
+→ use nested loops
+
+---
+4. Compressed-state DP
+
+```text
+dp[mask][last] = best answer for the subset encoded by mask, ending at last
+```
+
+→ add an item that is not in `mask`, then update the mask and endpoint. First define what the state means, then write its transitions and base cases. The bitmask is a compact way to store the subset.
+
+---
+5. Memory-compressed DP
+
+If you only need part of the table, store only that part. For example, if a row uses the previous row, keep just `previous` and `current`. Check the update order: an in-place update can reuse a value too early.
 
 ---
 🚨 Common Mistakes
 
-* ❌ Wrong loop direction
-  * ❌ Missing base case initialization
-  * ❌ Using recursion logic directly without redefining meaning
-  * ❌ Not allocating extra space (`n+1`, `n+2`)
+* ❌ Using the wrong loop direction
+* ❌ Forgetting to set base cases
+* ❌ Copying recursive code without defining what each table entry means
+* ❌ Forgetting extra space when needed (`n+1`, `n+2`)
 
 ---
 💡 Final Mental Model
 
-Whenever you see recursion:
-1. Replace function → array
-2. Replace calls → indices
-3. Replace return → assignment
-4. Replace call stack → loop order
+To turn recursion into a bottom-up solution:
+1. Turn the function's state into table indices.
+2. Turn recursive calls into table lookups.
+3. Store the returned answer in the table.
+4. Choose a loop order that calculates needed states first.
 
-`Note: After top-down when it goes back up, that part is the bottom-up section which we are saying`
+In bottom-up DP, the loops calculate states in an order that follows their dependencies.
 
 ---
 ## Converting Recursion to Top-Down DP (Memoization)
 
 ---
 
-### Problem with Plain Recursion
+### Why plain recursion can be slow
 
-In normal recursion, the same states are computed repeatedly.
+If different paths reach the same state, plain recursion solves that state more than once. Memoization saves the answer so later calls can reuse it.
 
 For this problem, a recursive state is:
 dfs(i, curr_target)
 
-Meaning:
-* i → current index
-* curr_target → remaining target we still need to form
+Here:
+* `i` is the current index.
+* `curr_target` is the amount still needed.
 
-Without memoization, many identical (i, curr_target) states are recalculated.
+Without memoization, the same `(i, curr_target)` pair may be solved many times.
 
 ---
 
@@ -519,7 +534,7 @@ Without memoization, many identical (i, curr_target) states are recalculated.
 
 #### Step 1: Identify the Recursive State
 
-Look for the variables changing between recursive calls.
+Find the values that change between recursive calls.
 
 In this recursion:
 ```python
@@ -527,32 +542,30 @@ dfs(i + 1, curr_target - nums[i])
 dfs(i + 1, curr_target + nums[i])
 ```
 
-the changing variables are:
+The changing values are:
 * i
 * curr_target
 
-So the DP state becomes:
+So the DP state is:
 (i, curr_target)
 
 ---
 
-#### Step 2: Convert Side-Effect Recursion into Return-Based Recursion
+#### Step 2: Return the answer from the function
 
 _Original Approach_
 
-The original recursion uses a global variable: `res += 1`
+The original recursion changes a global variable: `res += 1`.
 
-This is harder to memoize cleanly.
+This is harder to memoize.
 
-_DP-Friendly Approach_
+_Approach that works well with DP_
 
-Instead of modifying a global variable:
-> Let the recursive function RETURN the number of ways.
+Instead of changing a global variable, make the function return the number of ways.
 
-So: `dfs(state)`
+Define `dfs(state)` to mean:
 
-should mean:
-> "How many valid ways exist from this state?"
+> “How many valid ways are there from this state?”
 
 #### Step 3: Rewrite the Base Case
 
@@ -568,11 +581,9 @@ if i == len(nums):
     return 1 if curr_target == 0 else 0
 ```
 
-Meaning:
-* If all numbers are used and target becomes 0
-  → one valid expression found
-* Otherwise
-  → no valid expression
+This means:
+* If all numbers are used and the remaining target is `0`, one valid expression was found.
+* Otherwise, no valid expression was found.
 ---
 #### Step 4: Return Recursive Answers
 
@@ -584,7 +595,7 @@ dfs(i+1, curr_target + nums[i])
 
 _DP Recursion_
 
-Each recursive call returns number of valid ways:
+Each recursive call returns a number of valid ways. Add the results:
 
 ```python
 return (
@@ -595,42 +606,42 @@ return (
 ---
 #### Step 5: Add Memoization
 
-Store already computed states:
+Save each answer with its state as the key:
 ```python
 memo[(i, curr_target)] = answer
 ```
 
-Before computing:
+Before solving a state, check whether its answer is saved:
 
 ```python
 if (i, curr_target) in memo:
     return memo[(i, curr_target)]
 
 ```
-This avoids recomputation.
+This prevents solving the same state again.
 
 ---
 
 #### Core Mindset Shift
 
-_Plain Recursion_
-> “Do some work globally”
+_Plain recursion_
+> “Change a shared result”
 
 Uses: `res += 1`
 
-_Top-Down DP_
+_Top-down DP_
 
-> “This function RETURNS the answer for this state”
+> “This function returns the answer for this state.”
 
-That is the key idea behind memoization.
+Memoization can then save that answer for reuse.
 
 ---
 
 #### General Recipe: Recursion → Top-Down DP
 
-Whenever converting recursion into DP:
+When turning recursion into DP:
 
-1. Find changing variables. These become DP state variables.
-2. Make recursion return answers. Avoid global variables whenever possible.
-3. Cache computed states `memo[state] = answer`
+1. Find the changing values. These form the state.
+2. Make the function return an answer instead of changing a global variable.
+3. Save answers in `memo[state]` so repeated states can reuse them.
 ---

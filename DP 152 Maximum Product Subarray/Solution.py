@@ -103,9 +103,9 @@ nums = [2, 3, -2, 4]
 | i | num | maxProd | minProd | explanation          |
 | - | --- | ------- | ------- | -------------------- |
 | 0 | 2   | 2       | 2       | start                |
-| 1 | 3   | 6       | 3       | extend               |
-| 2 | -2  | -2      | -12     | flip due to negative |
-| 3 | 4   | 4       | -48     | restart from 4       |
+| 1 | 3   | 6       | 3       | extend               | maxProd = max(3, 3 * 2, 3 * 2), minProd = min(3, 3 * 2, 3 * 2)
+| 2 | -2  | -2      | -12     | flip due to negative | maxProd = max(-2, -2 * 6, -2 * 3), minProd = min(-2, -2 * 6, -2 * 3)
+| 3 | 4   | 4       | -48     | restart from 4       | maxProd = max(4, 4 * -2, 4 * -12), minProd = min(4, 4 * -2, 4 * -12)
 
 👉 Answer = 6
 
@@ -154,6 +154,21 @@ class Solution:
 🔹 Time & Space Complexity
 * Time: O(n)
 * Space: O(1)
+
+####################################################################################################
+
+4. Important distinction
+Unlike traditional DP problems where you identify identical recursive states being calculated multiple times, this problem uses a different optimization:
+
+State compression.
+We compress all possible subarrays ending at index i into two representative values:
+- Maximum product.
+- Minimum product.
+
+That is why we can go from O(n^2) enumeration to O(n) time and O(1) space.
+My recommendation: Don't force the repeated-recursion-state technique onto every DP problem. For this problem, the more useful question is:
+"What information from previous subarrays do I actually need to calculate the answer for the next index?"
+
 '''
 
 class Solution:
