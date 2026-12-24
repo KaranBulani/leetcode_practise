@@ -342,6 +342,14 @@ because:
 
 > the empty state is reachable by choosing nothing
 
+_Unreachable states_
+
+For a minimum-cost problem, use `float("inf")` for states that cannot be reached yet. For a maximum problem where some states may be impossible, use `-float("inf")`. This keeps an impossible state from looking like a real answer of `0`.
+
+```python
+dp = [float("inf")] * (target + 1)
+dp[0] = 0
+```
 
 
 _Quick Mental Rule_
@@ -374,6 +382,48 @@ Example:
 ```python
 for i in range(2, n):
 ```
+
+### Loop direction can change the result
+
+In knapsack problems, loop direction controls whether the current item can be used again.
+
+**Use each item at most once (0/1 knapsack):** loop capacity downward. This makes the update use answers from before this item was considered.
+
+```python
+for weight, value in items:
+    for cap in range(capacity, weight - 1, -1):
+        dp[cap] = max(dp[cap], dp[cap - weight] + value)
+```
+
+**Items can be reused (unbounded knapsack):** loop capacity upward. The update can use an answer that already includes this item.
+
+```python
+for weight, value in items:
+    for cap in range(weight, capacity + 1):
+        dp[cap] = max(dp[cap], dp[cap - weight] + value)
+```
+
+For counting, loop order can decide whether order matters. With coins, put the coin loop outside to count combinations. Put the amount loop outside to count ordered sequences (permutation).
+
+```python
+# Order does not matter: combinations
+ways = [0] * (target + 1)
+ways[0] = 1
+for coin in coins:
+    for amount in range(coin, target + 1):
+        ways[amount] += ways[amount - coin]
+```
+
+```python
+# Order matters: sequences / permutation
+ways = [0] * (target + 1)
+ways[0] = 1
+for amount in range(1, target + 1):
+    for coin in coins:
+        if coin <= amount:
+            ways[amount] += ways[amount - coin]
+```
+
 ---
 🧱 6. Fill the table
 
@@ -488,6 +538,22 @@ dp[mask][last] = best answer for the subset encoded by mask, ending at last
 5. Memory-compressed DP
 
 If you only need part of the table, store only that part. For example, if a row uses the previous row, keep just `previous` and `current`. Check the update order: an in-place update can reuse a value too early.
+
+---
+6. Prefix sums for faster transitions
+
+Sometimes `dp[i]` needs the sum of many earlier DP values. A prefix-sum array can answer a range sum quickly:
+
+```python
+range_sum = prefix[right + 1] - prefix[left]
+```
+
+This can make a transition faster when it adds a whole range of previous states. First write the direct recurrence; use prefix sums when you see repeated range-sum work.
+
+---
+7. Rebuild the choices
+
+If the problem asks which items or steps make the answer, save which choice produced each best DP value. Start from the final state and follow those saved choices backward. The DP table gives the answer value; the saved choices give one way to reach it.
 
 ---
 🚨 Common Mistakes

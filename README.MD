@@ -995,6 +995,7 @@ Generating Graphs -
 2. [Unique Paths (LC 62)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2062%20Unique%20Paths/Solution.py), [Unique Paths II (LC 63)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%2063%20Unique%20Paths%20II/Solution.py) — grid states; both can be space-optimized to one row.
 3. [Target Sum (LC 494)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20494%20Target%20Sum/Solution.py) — top-down 2D; bottom-up 1D.
 4. [Domino and Tromino Tiling (LC 790)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20790%20Domino%20and%20Tromino%20Tiling/Solution.py) — state DP based on covered columns.
+5. [Coin Change II (LC 518)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20518%20Coin%20Change%20II/Solution.py) — unbounded-knapsack counting; coin-first iteration counts combinations and can be space-optimized to 1D.
 
 ### Maximization
 
