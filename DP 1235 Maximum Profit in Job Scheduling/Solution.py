@@ -279,7 +279,7 @@ The key insight is:
 
 class Solution:
     def jobScheduling(self, startTime: list[int], endTime: list[int], profit: list[int]) -> int:
-
+        pass
 
 if __name__ == "__main__":
     solution = Solution()
