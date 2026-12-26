@@ -213,11 +213,72 @@ Total:	O(n log n)
 Space Complexity
 
 O(n) for memoization + recursion stack.
+
+######################################################################################################################################################################
+######################################################################################################################################################################
+
+Let's consider anothe dp definition and its problems:
+      dp(t) = Maximum profit achievable from time t onwards
+      Where:
+      n = max(endTime)
+
+Our answer will be:   dp(0)
+Why? Because we want the maximum profit starting from time 0.
+
+Same Take / Skip decisions would work
+
+      from collections import defaultdict
+      from functools import cache
+
+      class Solution:
+      def jobScheduling(self, startTime, endTime, profit):
+
+            n = max(endTime)
+            jobs = defaultdict(list)
+            for s, e, p in zip(startTime, endTime, profit):
+                  jobs[s].append((e, p))
+
+            @cache
+            def dp(t):
+                  if t > n:
+                  return 0
+
+                  # Option 1: Skip
+                  skip = dp(t + 1)
+
+                  # Option 2: Take
+                  take = 0
+                  for e, p in jobs[t]:
+                  take = max(take, p + dp(e))
+
+                  return max(skip, take)
+
+            return dp(0)
+
+Complexity analysis
+      Let T = max(endTime) and N be the number of jobs.
+      | Operation                     | Complexity |
+      | ----------------------------- | ---------- |
+      | Grouping jobs                 | O(N)       |
+      | DP states                     | O(T)       |
+      | Processing jobs across states | O(N) total |
+      | Total                         | O(T + N)   |
+      | Space                         | O(T + N)   |
+
+The DP visits each time state once because of memoization. Each job is examined only in its corresponding start-time state.
+
+One important caveat: This approach depends on the maximum end time being reasonably small. In this problem, end times can be as large as 10^9, so allocating or recursively traversing every time point is not practical.
+
+For the actual LeetCode constraints, we should use sorted job start times and binary search to jump directly to the next available job. But conceptually, your Take / Skip definition is perfectly valid.
+
+The key insight is:
+- Skip → dp(t + 1)
+- Take → profit + dp(endTime)
+- Answer → dp(0)
 '''
 
 class Solution:
     def jobScheduling(self, startTime: list[int], endTime: list[int], profit: list[int]) -> int:
-        pass
 
 
 if __name__ == "__main__":
