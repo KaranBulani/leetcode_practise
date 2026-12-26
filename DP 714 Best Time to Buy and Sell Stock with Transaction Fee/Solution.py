@@ -294,15 +294,8 @@ class Solution:
         holding = float("-inf")
 
         for price in prices:
-            new_not_holding = max(
-                not_holding,
-                holding + price - fee
-            )
-
-            new_holding = max(
-                holding,
-                not_holding - price
-            )
+            new_not_holding = max( not_holding, holding + price - fee )
+            new_holding = max( holding, not_holding - price )
 
             not_holding = new_not_holding
             holding = new_holding
