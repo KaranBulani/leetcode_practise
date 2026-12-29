@@ -958,6 +958,7 @@ Generating Graphs -
 1. [Min Cost Climbing Stairs (LC 746)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20746%20Min%20Cost%20Climbing%20Stairs/Solution.py)
    - Variant: [Minimum Cost For Tickets (LC 983)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20983%20Minimum%20Cost%20For%20Tickets/Solution.py).
 2. [Coin Change (LC 322)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20322%20Coin%20Change/Solution.py), [Perfect Squares (LC 279)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20279%20Perfect%20Squares/Solution.py).
+3. [Extra Characters in a String (LC 2707)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%202707%20Extra%20Characters%20in%20a%20String/Solution.py) — prefix DP minimizes leftover characters; the solution also includes a Trie optimization.
 
 ### Counting
 
