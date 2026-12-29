@@ -1003,6 +1003,7 @@ Generating Graphs -
 2. [Longest Palindromic Subsequence (LC 516)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20516%20Longest%20Palindromic%20Subsequence/Solution.py) — tabular DP with integer states.
 3. [Longest Common Subsequence (LC 1143)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%201143%20Longest%20Common%20Subsequence/Solution.py).
 4. [Longest Increasing Path in a Matrix (LC 329)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20329%20Longest%20Increasing%20Path%20in%20a%20Matrix/Solution.py) — state is the current grid cell.
+5. [Maximal Square (LC 221)](https://github.com/KaranBulani/leetcode_practise/blob/python/DP%20221%20Maximal%20Square/Solution.py) — grid DP; each cell stores the largest all-1s square ending there.
 
 ### Feasibility / Boolean
 
