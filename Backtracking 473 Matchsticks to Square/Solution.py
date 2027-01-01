@@ -170,39 +170,39 @@ class Solution:
         target = total // 4
         matchsticks.sort(reverse=True)
 
-    if matchsticks[0] > target:
-        return False
+        if matchsticks[0] > target:
+            return False
 
-    sides = [0] * 4
+        sides = [0] * 4
 
-    def backtrack(i: int) -> bool:
+        def backtrack(i: int) -> bool:
 
-        # All matchsticks have been used.
-        if i == len(matchsticks):
-            return True
-
-        for j in range(4):
-
-            # Pruning: side cannot exceed target.
-            if sides[j] + matchsticks[i] > target:
-                continue
-
-            sides[j] += matchsticks[i]
-
-            if backtrack(i + 1):
+            # All matchsticks have been used.
+            if i == len(matchsticks):
                 return True
 
-            # Backtrack
-            sides[j] -= matchsticks[i]
+            for j in range(4):
 
-            # Symmetry pruning:
-            # No need to try another empty side. As current was empty and it didnt work
-            if sides[j] == 0:
-                break
+                # Pruning: side cannot exceed target.
+                if sides[j] + matchsticks[i] > target:
+                    continue
 
-        return False
+                sides[j] += matchsticks[i]
 
-    return backtrack(0)
+                if backtrack(i + 1):
+                    return True
+
+                # Backtrack
+                sides[j] -= matchsticks[i]
+
+                # Symmetry pruning:
+                # No need to try another empty side. As current was empty and it didnt work
+                if sides[j] == 0:
+                    break
+
+            return False
+
+        return backtrack(0)
     
 if __name__ == "__main__":
     solution = Solution()
